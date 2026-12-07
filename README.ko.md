@@ -7,14 +7,19 @@
   <img alt="윤채민, AI 엔지니어" src="assets/banner-light.svg?v=2" width="100%">
 </picture>
 
-**서울 기반 AI 엔지니어 · 캐나다 이주 준비 중**  
-캐나다 워킹홀리데이(IEC) 승인을 받았습니다. 시작 시점은 자유롭게 맞출 수 있습니다.  
+**AI 엔지니어 · 캐나다(IEC 오픈 워크퍼밋) 취업 가능**  
+캐나다 워킹홀리데이(IEC) 승인을 받아 스폰서십 없이 바로 근무할 수 있습니다.  
 [LinkedIn](https://www.linkedin.com/in/chaemin-yoon-0a35782b7/) · [dbscoals789@gmail.com](mailto:dbscoals789@gmail.com)
 
 모델을 먼저 고르기보다 문제와 데이터의 구조를 먼저 봅니다. 문서에는 계층이 있고, 교통에는 기하 구조가 있고, 사고 기록에는 인과가 있습니다.
 (주)지오시스템리서치에서 3년 차로 일하며 사내 AI 전환을 맡고 있고, 아래는 그 과정에서 나온 것들입니다.
 
 <br>
+
+## 에이전트 기반 공간 분석
+
+**[coastal-hazard-agent](https://github.com/chaeminyoon/coastal-hazard-agent)** · 지도 선택, DuckDB 통계 조회, 차트, 보고서 작성이 따로 노는 문제를 풀기 위해 FastAPI + React/TypeScript + LangGraph + MCP 워크스페이스를 구축했습니다.
+지도에서 선택한 영역이 서버에서 강제되는 `selected_grid` SQL 테이블로 등록되어 범위 밖 조회를 차단하고, 보고서의 모든 문장이 실행 SQL과 GPKG 필드까지 역추적됩니다 (**104개** 문장-근거 연결).
 
 ## 문서 AI
 
@@ -24,7 +29,7 @@
 
 **[Doc-Vectorize-Pipeline](https://github.com/chaeminyoon/Doc-Vectorize-Pipeline)** · 매일 갱신되는 정부 공문을 폐쇄망 서버에서 처리하는 파이프라인을 구축했습니다.
 공문 한 건을 문서·청크·첨부·허가정보 네 테이블로 분해해 넣어서 임베딩 검색과 조건 질의를 함께 씁니다.
-검색 top-3 정확도 **0.85**를 달성했습니다.
+9개 허가 필드 규칙 추출, SHA-256 증분 적재, CWE-20/22/XXE 보안 코딩 및 CI 테스트를 포함합니다.
 
 ## 시공간 예측
 
@@ -34,18 +39,18 @@
 
 **[AIS-Traffic-Model](https://github.com/chaeminyoon/AIS-Traffic-Model)** · 5분 간격 AIS 프레임 12장으로 다음 교통량 지도를 예측합니다.
 대부분의 격자가 비어 있어 loss로는 판단이 안 돼서, 예측을 실제 교통량 스케일로 되돌려 격자끼리 비교하는 기준을 만들고 점유 F1과 SSIM으로 버전을 골랐습니다.
-ConvLSTM 베이스라인에 시점을 고르는 attention과 항로 형태를 지키는 spatial U-Net 디코더를 얹어, 335,741 파라미터로 점유 F1을 **3.3배(0.17 → 0.55)**, SSIM을 **40%(0.56 → 0.78)** 올렸습니다.
+ConvLSTM 베이스라인(`v1`: 점유 F1 0.33, R2 0.35) 및 3에폭 Flatten 하한(`v3`: F1 0.17, SSIM 0.56) 대비, 시점 attention과 gated spatial U-Net 디코더(335,741 파라미터)로 **점유 F1 0.55 · SSIM 0.78 · R2 0.50**(`v16`)을 달성했습니다.
 
 
 ## 검색
 
 **[Maritime-GraphRAG](https://github.com/chaeminyoon/Maritime-GraphRAG)** · "부산항에 컨테이너선을 기항시키는 선사는?"은 조인이라 벡터 검색으로 풀리지 않습니다.
-Neo4j에 문서·엔티티 이중 그래프를 쌓고 정답 있는 합성 데이터로 재보니 벡터 0.70, Text2Cypher **0.85**였습니다.
-그런데 Text2Cypher는 3홉에서 0점이었습니다. 질문에 따라 검색 방법별 정확도가 계속 달랐고, 그래서 라우터가 가장 잘 답할 수 있는 검색 방법을 선택하게 만들었습니다.
+Neo4j에 문서·엔티티 이중 그래프를 쌓고 정답 있는 합성 데이터로 재보니 벡터 0.70, Text2Cypher **0.85**(단 3홉 0점)였고, 사전 LLM 라우터는 오히려 **0.45**로 떨어졌습니다.
+세 검색기를 병렬로 모두 실행한 뒤 LLM 심판이 근거가 가장 탄탄한 결과를 고르는 앙상블로 **strict accuracy 0.90**(엔티티 recall **0.92**)을 달성했습니다.
 
 **[RAG-Audit-Pipeline](https://github.com/chaeminyoon/RAG-Audit-Pipeline)** · 검색 품질이 떨어지는 원인은 대개 모델이 아니라 데이터입니다.
 중복 문서는 MinHash/LSH로 후보 쌍을 좁힌 뒤 그 후보만 임베딩 코사인으로 확인해, 모델별로 보정한 임계값을 넘는 쌍만 제거합니다.
-문서를 19% 덜어냈는데 NDCG@10은 0.927에서 0.936으로 올랐습니다. 정답 문서 오삭제는 0건이었습니다.
+문서를 19% 덜어냈는데 하이브리드 NDCG@10은 **0.948에서 0.958**로 올랐습니다(dense 0.924 → 0.925). 정답 문서 오삭제는 0건이었습니다.
 
 ## 이상 탐지
 
@@ -83,5 +88,5 @@ Dense 오토인코더가 **F1 0.93 / PR-AUC 0.975**로 불평형과 정렬불량
 
 ---
 
-캐나다에서 AI 엔지니어로 일할 자리를 찾고 있습니다. 워킹홀리데이(IEC) 준비 중이라 스폰서십 없이 시작할 수 있습니다.  
+캐나다에서 AI 엔지니어로 일할 자리를 찾고 있습니다. 워킹홀리데이(IEC) 오픈 워크퍼밋을 보유해 스폰서십 없이 시작할 수 있습니다.  
 [LinkedIn](https://www.linkedin.com/in/chaemin-yoon-0a35782b7/) · [dbscoals789@gmail.com](mailto:dbscoals789@gmail.com)
