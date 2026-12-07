@@ -7,10 +7,10 @@
   <img alt="Cheamin Yoon, AI Engineer" src="assets/banner-light.svg?v=3" width="100%">
 </picture>
 
-**AI Engineer · Saskatoon, SK, Canada (IEC Open Work Permit)**  
+**AI Engineer · Saskatoon, SK, Canada · Open to Relocation (Onsite / Hybrid / Remote)**  
 [LinkedIn](https://www.linkedin.com/in/cheamin-yoon-0a35782b7/) · [dbscoals789@gmail.com](mailto:dbscoals789@gmail.com)
 
-Previously led the AI transition over three years at GeoSystem Research, building agentic analytics, document AI, RAG, and production MLOps systems. Now based in Saskatoon, Canada on an IEC open work permit (no sponsorship required) and looking for AI Engineering roles. The projects below cover that production work alongside my M.E. thesis research.
+AI Engineer with 3+ years of production experience at Geo System Research building LLM agents, RAG pipelines, document AI, and spatiotemporal MLOps systems for Korean public-sector agencies. Focused on grounded data architectures, deterministic quality gates, and reproducible evaluation benchmarks. The repositories below cover production re-implementations, independent tools, and M.E. thesis research.
 
 <br>
 
@@ -18,11 +18,11 @@ Previously led the AI transition over three years at GeoSystem Research, buildin
 
 **[coastal-hazard-agent](https://github.com/chaeminyoon/coastal-hazard-agent)** · Full-stack geospatial analytics workspace built with FastAPI, React/TypeScript, LangGraph, DuckDB, GeoPackage, and MCP. Map polygon selections register a server-enforced `selected_grid` SQL relation so LLMs cannot query out-of-scope data, and generated reports maintain **104** sentence-to-evidence links tracing every claim back to executed SQL and GPKG columns.
 
-**[Parse-Everything](https://github.com/chaeminyoon/Parse-Everything)** · LangGraph self-healing document parser built for multi-page tables, merged cells, and broken headings in environmental impact reports. Combines cross-parser fusion (opendataloader-pdf, layout-first PyMuPDF, optional docling), PDF bookmark (TOC) restoration, cost-tiered LLM/vision repair, and automatic rollback on score regression, raising damaged-document quality from **0.41 to 0.93**.
+**[Parse-Everything](https://github.com/chaeminyoon/Parse-Everything)** · LangGraph self-healing document parser built for multi-page tables, merged cells, and broken headings in environmental impact reports. Combines cross-parser fusion (opendataloader-pdf, layout-first PyMuPDF, optional docling), PDF bookmark (TOC) restoration, cost-tiered LLM/vision repair, and automatic rollback on score regression, raising damaged-document quality from **0.41 to 0.93**, achieving lowest **CER `0.0016`** / **WER `0.0061`** on an external 6-PDF Ground-Truth benchmark, and correlating with human ratings (**Spearman `ρ = +0.73`**).
 
 **[Data-Analyze-MCP](https://github.com/chaeminyoon/Data-Analyze-MCP)** · FastMCP server exposing **60** data profiling, preprocessing, statistical testing, ML diagnostics, and visualization tools to LLM clients. Deterministic rules pick chart types from column roles, and a zero-dependency palette validator enforces color-vision-deficiency separation and WCAG contrast in pytest across a 4-way Python/pandas CI matrix.
 
-**[RAG-Audit-Pipeline](https://github.com/chaeminyoon/RAG-Audit-Pipeline)** · Local-first data quality auditor that isolates duplicate contamination, hard distractors, and over-cleaning failures (FP1/FP2) before retrieval tuning. Uses two-stage MinHash/LSH + cosine deduplication with KDE-valley dynamic thresholding to prune **19%** of a corpus with zero gold deletions while lifting hybrid NDCG@10 from **0.948 to 0.958** (dense `0.924 -> 0.925`).
+**[RAG-Audit-Pipeline](https://github.com/chaeminyoon/RAG-Audit-Pipeline)** · Local-first data quality auditor that isolates duplicate contamination, hard distractors, and over-cleaning failures (FP1/FP2) before retrieval tuning. Uses two-stage MinHash/LSH + cosine deduplication with KDE-valley dynamic thresholding to prune **19%** of a corpus with zero gold deletions while lifting hybrid NDCG@10 from **0.948 to 0.958** (dense `0.924 -> 0.925`), and validated on a 500-doc **BEIR SciFact** subset (restoring degraded dense `Recall@10` from **0.950 to 0.967** with zero gold loss).
 
 ## Knowledge Retrieval & Production MLOps
 
@@ -40,10 +40,11 @@ Previously led the AI transition over three years at GeoSystem Research, buildin
 
 <br>
 
-## Education
+## Education & Publications
 
-M.E., Big Data Analytics Program, Graduate School of Engineering, Inha University (2025)  
-Thesis: Improving the Accuracy of Vehicle Anomalous Trajectory Identification Using an LSTM Autoencoder
+M.E. in Big Data Analytics, Graduate School of Engineering, Inha University (2025)  
+Thesis: [Improving the Accuracy of Vehicle Anomalous Trajectory Identification Using an LSTM Autoencoder](https://www.riss.kr/search/detail/DetailView.do?p_mat_type=be54d9b8bc7cdb09&control_no=0905896a51efffbaffe0bdc3ef48d419)  
+Poster (First & Corresponding Author): *"A Study on Ship Density Prediction Using ConvLSTM and Attention Mechanism"*, Korea Hydrographic Society (Nov 2024)
 
 ## Stack
 
@@ -51,11 +52,11 @@ Thesis: Improving the Accuracy of Vehicle Anomalous Trajectory Identification Us
 |:--|:--|
 | **Languages** | Python · SQL · TypeScript |
 | **LLM · Agents** | LangGraph · FastMCP · Neo4j · Text2Cypher · BGE-M3 · BM25 + RRF · MinHash/LSH · LangSmith |
-| **Modelling** | PyTorch · TensorFlow / Keras · scikit-learn · ConvLSTM · U-Net · Autoencoders · YOLOv8 |
+| **Modelling** | TensorFlow / Keras · scikit-learn · Sentence-Transformers (PyTorch) · ConvLSTM · U-Net · Autoencoders · YOLOv8 |
 | **Data · Storage** | DuckDB · GeoPackage · PostgreSQL + pgvector · Redis / RQ · SQLite · SQLAlchemy · PyMuPDF · lxml |
 | **Serving · Ops** | FastAPI · React · Nginx · Docker · MLflow · Prometheus · Grafana · Streamlit · pytest · GitHub Actions |
 
 ---
 
-Based in Saskatoon, SK, Canada with an IEC open work permit (ready to start without sponsorship).  
+Saskatoon, SK, Canada · Open to Relocation (Onsite / Hybrid / Remote)  
 [LinkedIn](https://www.linkedin.com/in/cheamin-yoon-0a35782b7/) · [dbscoals789@gmail.com](mailto:dbscoals789@gmail.com)
