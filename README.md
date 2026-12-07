@@ -7,66 +7,36 @@
   <img alt="Chaemin Yoon, AI Engineer" src="assets/banner-light.svg?v=2" width="100%">
 </picture>
 
-**AI Engineer in Canada**  
+**AI Engineer · Saskatoon, SK, Canada (IEC Open Work Permit)**  
 [LinkedIn](https://www.linkedin.com/in/chaemin-yoon-0a35782b7/) · [dbscoals789@gmail.com](mailto:dbscoals789@gmail.com)
 
-I look at the structure of the problem and the data before picking a model. Documents have hierarchy, traffic has geometry, accident records have causation.
-Three years in at GeoSystem Research, I lead the company's AI transition, and everything below came out of that work.
+Previously led the AI transition over three years at GeoSystem Research, building agentic analytics, document AI, RAG, and production MLOps systems. Now based in Saskatoon, Canada on an IEC open work permit (no sponsorship required) and looking for AI Engineering roles. The projects below cover that production work alongside my M.E. thesis research.
 
 <br>
 
-## Agentic analytics
+## Flagship AI Engineering
 
-**[coastal-hazard-agent](https://github.com/chaeminyoon/coastal-hazard-agent)** · GIS selections, DuckDB queries, charts, and report writing usually live in separate tools.
-I built a FastAPI + React/TypeScript + LangGraph + MCP workspace where a map selection registers a server-enforced `selected_grid` SQL table so LLMs cannot query out-of-scope data, and every report sentence links back to executed SQL and GPKG fields (**104** sentence-to-evidence links).
+**[coastal-hazard-agent](https://github.com/chaeminyoon/coastal-hazard-agent)** · Full-stack geospatial analytics workspace built with FastAPI, React/TypeScript, LangGraph, DuckDB, GeoPackage, and MCP. Map polygon selections register a server-enforced `selected_grid` SQL relation so LLMs cannot query out-of-scope data, and generated reports maintain **104** sentence-to-evidence links tracing every claim back to executed SQL and GPKG columns.
 
-## Document AI
+**[Parse-Everything](https://github.com/chaeminyoon/Parse-Everything)** · LangGraph self-healing document parser built for multi-page tables, merged cells, and broken headings in environmental impact reports. Combines cross-parser fusion (opendataloader-pdf, layout-first PyMuPDF, optional docling), PDF bookmark (TOC) restoration, cost-tiered LLM/vision repair, and automatic rollback on score regression, raising damaged-document quality from **0.41 to 0.93**.
 
-**[Parse-Everything](https://github.com/chaeminyoon/Parse-Everything)** · Existing parsers broke the tables in Korean environmental-impact reports.
-Switching parsers only moved the breakage.
-So I built a loop that scores its own output, routes each repair by what broke, and rolls back the moment a repair makes the score worse.
-On a document missing half its body text, quality goes from **0.41 to 0.93**.
+**[Data-Analyze-MCP](https://github.com/chaeminyoon/Data-Analyze-MCP)** · FastMCP server exposing **60** data profiling, preprocessing, statistical testing, ML diagnostics, and visualization tools to LLM clients. Deterministic rules pick chart types from column roles, and a zero-dependency palette validator enforces color-vision-deficiency separation and WCAG contrast in pytest across a 4-way Python/pandas CI matrix.
 
-**[Doc-Vectorize-Pipeline](https://github.com/chaeminyoon/Doc-Vectorize-Pipeline)** · Government documents, updated daily and processed on an air-gapped server.
-Each one is split across four tables, one for the document itself and the rest for chunks, attachments, and the permit fields pulled out of the text, so that embedding search and structured queries run against the same record.
-Includes 9-field rule-based permit extraction, SHA-256 incremental ingestion, CWE-20/22/XXE security hardening, and a CI-tested pipeline.
+**[RAG-Audit-Pipeline](https://github.com/chaeminyoon/RAG-Audit-Pipeline)** · Local-first data quality auditor that isolates duplicate contamination, hard distractors, and over-cleaning failures (FP1/FP2) before retrieval tuning. Uses two-stage MinHash/LSH + cosine deduplication with KDE-valley dynamic thresholding to prune **19%** of a corpus with zero gold deletions while lifting hybrid NDCG@10 from **0.948 to 0.958** (dense `0.924 -> 0.925`).
 
-## Spatiotemporal forecasting
+## Knowledge Retrieval & Production MLOps
 
-**[AIS-Traffic-Ops](https://github.com/chaeminyoon/AIS-Traffic-Ops)** · MLflow tracks experiments, but it won't tell you whether the model sitting in the registry is the one currently being served, and experiments, serving, and monitoring each lived on a different screen.
-So I put the registry, model architecture, training convergence, prediction comparison, and system connection status for every version on one screen.
-Promotion is a change to the `production` symlink, and the FastAPI server picks that up and swaps the model in without a restart.
+**[Maritime-GraphRAG](https://github.com/chaeminyoon/Maritime-GraphRAG)** · Two-layer Neo4j knowledge-graph RAG system served with FastAPI and React over 139 KMST maritime casualty adjudications. Upfront LLM routing dropped strict accuracy to **0.45** on a ground-truth multi-hop benchmark, whereas running vector, graph expansion, and Text2Cypher in parallel with an LLM judge reached **0.90** strict accuracy (**0.92** entity recall).
 
-**[AIS-Traffic-Model](https://github.com/chaeminyoon/AIS-Traffic-Model)** · Twelve AIS frames at five-minute intervals go in, the next traffic map comes out.
-Most cells are empty, so loss couldn't tell me much. I built a standard that inverse-transforms predictions back to real traffic scale and compares them against the actual grid, then ranked versions on occupancy F1 and SSIM.
-Compared against the ConvLSTM baseline (`v1`: occupancy F1 0.33, R2 0.35) and a 3-epoch flatten lower bound (`v3`: F1 0.17, SSIM 0.56), adding temporal attention and a gated spatial U-Net decoder at 335,741 parameters reached **F1 0.55**, **SSIM 0.78**, and **R2 0.50** (`v16`).
+**[Doc-Vectorize-Pipeline](https://github.com/chaeminyoon/Doc-Vectorize-Pipeline)** · Air-gapped ODT-to-pgvector pipeline decomposing government permit records into four normalized tables (documents, chunks, attachments, extracted fields) for combined vector and SQL querying. Includes 9-field rule-based permit extraction, SHA-256 incremental ingestion, mirror-DB sync, and CWE-20/22/XXE hardening.
 
-## Retrieval
+**[AIS-Traffic-Ops](https://github.com/chaeminyoon/AIS-Traffic-Ops)** *(companion: [AIS-Traffic-Model](https://github.com/chaeminyoon/AIS-Traffic-Model))* · End-to-end maritime traffic forecasting and MLOps stack (MLflow, FastAPI symlink hot-reload, Prometheus, Grafana, SQLite inference logs). Evaluating inverse-transformed predictions on actual 66x66 grids, a 335,741-parameter gated spatial U-Net (`v16`) reached occupancy **F1 0.55**, **SSIM 0.78**, and **R2 0.50**, up from the ConvLSTM baseline (`v1`: `F1 0.33`, `SSIM 0.72`, `R2 0.35`).
 
-**[Maritime-GraphRAG](https://github.com/chaeminyoon/Maritime-GraphRAG)** · "Which carriers send container ships to Busan?" is a join.
-Vector search doesn't do joins.
-So I built a two-layer Neo4j graph over documents and typed entities, and measured it on synthetic data with known answers: vector 0.70, Text2Cypher **0.85** (but 0 on 3-hop), while an upfront LLM router dropped strict accuracy to **0.45**.
-Running all three retrievers in parallel and letting an LLM judge select the best-supported context raised strict accuracy to **0.90** (entity recall **0.92**).
+## Earlier ML & Anomaly Detection Research
 
-**[RAG-Audit-Pipeline](https://github.com/chaeminyoon/RAG-Audit-Pipeline)** · When retrieval quality drops, the cause is usually the data rather than the model.
-Duplicates go through MinHash/LSH first to narrow the candidate pairs, then only those candidates get checked by embedding cosine, and only pairs above a threshold calibrated for that model are removed.
-Cleaning removed **19%** of the corpus while hybrid NDCG@10 rose from **0.948 to 0.958** (dense 0.924 → 0.925). Not one gold document was deleted by mistake.
+**[CBM-Anomaly-Dashboard](https://github.com/chaeminyoon/CBM-Anomaly-Dashboard)** · Unsupervised propulsion-shaft vibration monitoring (Isolation Forest, Dense AE, LSTM-AE tracked in MLflow and served via Streamlit) evaluated against a physics-informed 4-fault synthetic benchmark (**F1 0.93 / PR-AUC 0.975**) with RPM-conditional thresholding.
 
-## Anomaly detection
-
-**[Vehicle-Anomaly-Algorithm](https://github.com/chaeminyoon/Vehicle-Anomaly-Algorithm)** · Wrong-way driving, sudden stops, zigzagging, and lane-crossing, found in vehicle tracks from CCTV at 40 sites.
-A baseline LSTM autoencoder scored F1 0.25. Adding lane-relative coordinates, a 2D direction field, and lane-crossing counts brought that to **F1 0.85 / PR-AUC 0.97**.
-By type it catches wrong-way at 100%, sudden stops at 89%, zigzagging at 70%, and lane-crossing at 46%.
-
-**[CBM-Anomaly-Dashboard](https://github.com/chaeminyoon/CBM-Anomaly-Dashboard)** · Propulsion-shaft vibration comes without labels.
-So the scoring standard runs on synthetic data where both normal and faulty are known, with four classic rotating-machinery faults injected from their physical signatures: unbalance, misalignment, bearing wear, and looseness.
-Thresholds come from the 95th percentile of normal scores alone, never tuned on test labels.
-A dense autoencoder reached **F1 0.93 / PR-AUC 0.975** and caught unbalance and misalignment at 100%.
-
-## Tools
-
-**[Data-Analyze-MCP](https://github.com/chaeminyoon/Data-Analyze-MCP)** · **Sixty** data-analysis tools any LLM can call.
-It profiles, cleans, and plots automatically, picking a chart type that fits the data, and every palette it draws with has to clear color-vision-deficiency simulation and background-contrast checks that pytest runs in CI on every commit.
+**[Vehicle-Anomaly-Algorithm](https://github.com/chaeminyoon/Vehicle-Anomaly-Algorithm)** *(M.E. Thesis)* · CCTV trajectory anomaly detection across 40 road sites; 15 controlled experiments evolved an LSTM-AE baseline (**F1 0.25**) into a lane-relative rule + AE hybrid detector (**F1 0.85 / PR-AUC 0.97**; wrong-way 100%, sudden-stop 89%, zigzag 70%, lane-cross 46%).
 
 <br>
 
@@ -80,12 +50,12 @@ Thesis: Improving the Accuracy of Vehicle Anomalous Trajectory Identification Us
 | | |
 |:--|:--|
 | **Languages** | Python · SQL · TypeScript |
-| **Modelling** | TensorFlow / Keras · PyTorch · scikit-learn · ConvLSTM · U-Net · autoencoders · YOLOv8 |
-| **LLM · retrieval** | LangGraph · Neo4j · Text2Cypher · BGE-M3 · BM25 + dense RRF · MinHash/LSH · LangSmith |
-| **Data** | PostgreSQL + pgvector · SQLite · SQLAlchemy · PyMuPDF · lxml · Surya OCR |
-| **Serving · ops** | FastAPI · Docker · MLflow · Prometheus · Grafana · Streamlit · pytest · CI |
+| **LLM · Agents** | LangGraph · FastMCP · Neo4j · Text2Cypher · BGE-M3 · BM25 + RRF · MinHash/LSH · LangSmith |
+| **Modelling** | PyTorch · TensorFlow / Keras · scikit-learn · ConvLSTM · U-Net · Autoencoders · YOLOv8 |
+| **Data · Storage** | DuckDB · GeoPackage · PostgreSQL + pgvector · Redis / RQ · SQLite · SQLAlchemy · PyMuPDF · lxml |
+| **Serving · Ops** | FastAPI · React · Nginx · Docker · MLflow · Prometheus · Grafana · Streamlit · pytest · GitHub Actions |
 
 ---
 
-I'm looking for AI engineering work in Canada. The IEC working holiday permit means I can start without sponsorship.  
+Based in Saskatoon, SK, Canada with an IEC open work permit (ready to start without sponsorship).  
 [LinkedIn](https://www.linkedin.com/in/chaemin-yoon-0a35782b7/) · [dbscoals789@gmail.com](mailto:dbscoals789@gmail.com)
