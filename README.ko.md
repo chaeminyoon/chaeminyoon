@@ -3,8 +3,8 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=2">
-  <img alt="윤채민, AI 엔지니어" src="assets/banner-light.svg?v=2" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=3">
+  <img alt="윤채민, AI 엔지니어" src="assets/banner-light.svg?v=3" width="100%">
 </picture>
 
 **AI 엔지니어 · 캐나다 Saskatoon (IEC 오픈 워크퍼밋)**  
