@@ -8,7 +8,7 @@
 </picture>
 
 **AI 엔지니어 · 캐나다 Saskatoon (IEC 오픈 워크퍼밋)**  
-[LinkedIn](https://www.linkedin.com/in/chaemin-yoon-0a35782b7/) · [dbscoals789@gmail.com](mailto:dbscoals789@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/cheamin-yoon-0a35782b7/) · [dbscoals789@gmail.com](mailto:dbscoals789@gmail.com)
 
 (주)지오시스템리서치에서 3년간 사내 AI 전환을 이끌며 에이전트 기반 분석, 문서 AI, RAG, 프로덕션 MLOps 시스템을 구축한 뒤 퇴사했습니다. 현재 캐나다 새스커툰(Saskatoon, SK)에 거주하며 IEC 오픈 워크퍼밋을 보유해 스폰서십 없이 바로 근무할 수 있는 상태로 AI 엔지니어 포지션을 구직 중입니다. 아래 프로젝트들은 회사 실무 성과와 석사 학위 연구를 함께 정리한 것입니다.
 
@@ -58,4 +58,4 @@
 ---
 
 현재 캐나다 새스커툰(Saskatoon, SK)에 거주 중이며 IEC 오픈 워크퍼밋을 보유해 스폰서십 없이 바로 근무할 수 있습니다.  
-[LinkedIn](https://www.linkedin.com/in/chaemin-yoon-0a35782b7/) · [dbscoals789@gmail.com](mailto:dbscoals789@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/cheamin-yoon-0a35782b7/) · [dbscoals789@gmail.com](mailto:dbscoals789@gmail.com)
