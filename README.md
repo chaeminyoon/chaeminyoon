@@ -8,7 +8,7 @@
 </picture>
 
 **AI Engineer · Saskatoon, SK, Canada (IEC Open Work Permit)**  
-[LinkedIn](https://www.linkedin.com/in/chaemin-yoon-0a35782b7/) · [dbscoals789@gmail.com](mailto:dbscoals789@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/cheamin-yoon-0a35782b7/) · [dbscoals789@gmail.com](mailto:dbscoals789@gmail.com)
 
 Previously led the AI transition over three years at GeoSystem Research, building agentic analytics, document AI, RAG, and production MLOps systems. Now based in Saskatoon, Canada on an IEC open work permit (no sponsorship required) and looking for AI Engineering roles. The projects below cover that production work alongside my M.E. thesis research.
 
@@ -58,4 +58,4 @@ Thesis: Improving the Accuracy of Vehicle Anomalous Trajectory Identification Us
 ---
 
 Based in Saskatoon, SK, Canada with an IEC open work permit (ready to start without sponsorship).  
-[LinkedIn](https://www.linkedin.com/in/chaemin-yoon-0a35782b7/) · [dbscoals789@gmail.com](mailto:dbscoals789@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/cheamin-yoon-0a35782b7/) · [dbscoals789@gmail.com](mailto:dbscoals789@gmail.com)
