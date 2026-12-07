@@ -4,7 +4,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=2">
-  <img alt="Cheamin Yoon, AI Engineer" src="assets/banner-light.svg?v=2" width="100%">
+  <img alt="Chaemin Yoon, AI Engineer" src="assets/banner-light.svg?v=2" width="100%">
 </picture>
 
 **AI Engineer in Canada**  
@@ -15,6 +15,11 @@ Three years in at GeoSystem Research, I lead the company's AI transition, and ev
 
 <br>
 
+## Agentic analytics
+
+**[coastal-hazard-agent](https://github.com/chaeminyoon/coastal-hazard-agent)** · GIS selections, DuckDB queries, charts, and report writing usually live in separate tools.
+I built a FastAPI + React/TypeScript + LangGraph + MCP workspace where a map selection registers a server-enforced `selected_grid` SQL table so LLMs cannot query out-of-scope data, and every report sentence links back to executed SQL and GPKG fields (**104** sentence-to-evidence links).
+
 ## Document AI
 
 **[Parse-Everything](https://github.com/chaeminyoon/Parse-Everything)** · Existing parsers broke the tables in Korean environmental-impact reports.
@@ -24,7 +29,7 @@ On a document missing half its body text, quality goes from **0.41 to 0.93**.
 
 **[Doc-Vectorize-Pipeline](https://github.com/chaeminyoon/Doc-Vectorize-Pipeline)** · Government documents, updated daily and processed on an air-gapped server.
 Each one is split across four tables, one for the document itself and the rest for chunks, attachments, and the permit fields pulled out of the text, so that embedding search and structured queries run against the same record.
-Top-3 retrieval accuracy is **0.85**.
+Includes 9-field rule-based permit extraction, SHA-256 incremental ingestion, CWE-20/22/XXE security hardening, and a CI-tested pipeline.
 
 ## Spatiotemporal forecasting
 
@@ -34,18 +39,18 @@ Promotion is a change to the `production` symlink, and the FastAPI server picks 
 
 **[AIS-Traffic-Model](https://github.com/chaeminyoon/AIS-Traffic-Model)** · Twelve AIS frames at five-minute intervals go in, the next traffic map comes out.
 Most cells are empty, so loss couldn't tell me much. I built a standard that inverse-transforms predictions back to real traffic scale and compares them against the actual grid, then ranked versions on occupancy F1 and SSIM.
-On a ConvLSTM baseline, attention picks which time steps matter and a spatial U-Net decoder holds the shipping-lane shapes; at 335,741 parameters that lifted occupancy F1 by **3.3× (0.17 → 0.55)** and SSIM by **40% (0.56 → 0.78)**.
+Compared against the ConvLSTM baseline (`v1`: occupancy F1 0.33, R2 0.35) and a 3-epoch flatten lower bound (`v3`: F1 0.17, SSIM 0.56), adding temporal attention and a gated spatial U-Net decoder at 335,741 parameters reached **F1 0.55**, **SSIM 0.78**, and **R2 0.50** (`v16`).
 
 ## Retrieval
 
 **[Maritime-GraphRAG](https://github.com/chaeminyoon/Maritime-GraphRAG)** · "Which carriers send container ships to Busan?" is a join.
 Vector search doesn't do joins.
-So I built a two-layer Neo4j graph over documents and typed entities, and measured it on synthetic data with known answers: vector 0.70, Text2Cypher **0.85**.
-Then Text2Cypher scored zero on 3-hop questions. No retriever wins everywhere, so a router reads each question and sends it to the retriever best suited to answer it.
+So I built a two-layer Neo4j graph over documents and typed entities, and measured it on synthetic data with known answers: vector 0.70, Text2Cypher **0.85** (but 0 on 3-hop), while an upfront LLM router dropped strict accuracy to **0.45**.
+Running all three retrievers in parallel and letting an LLM judge select the best-supported context raised strict accuracy to **0.90** (entity recall **0.92**).
 
 **[RAG-Audit-Pipeline](https://github.com/chaeminyoon/RAG-Audit-Pipeline)** · When retrieval quality drops, the cause is usually the data rather than the model.
 Duplicates go through MinHash/LSH first to narrow the candidate pairs, then only those candidates get checked by embedding cosine, and only pairs above a threshold calibrated for that model are removed.
-Cleaning took **19%** of the corpus out and NDCG@10 still rose from 0.927 to 0.936. Not one gold document was deleted by mistake.
+Cleaning removed **19%** of the corpus while hybrid NDCG@10 rose from **0.948 to 0.958** (dense 0.924 → 0.925). Not one gold document was deleted by mistake.
 
 ## Anomaly detection
 
