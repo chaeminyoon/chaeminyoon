@@ -3,8 +3,8 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=2">
-  <img alt="Chaemin Yoon, AI Engineer" src="assets/banner-light.svg?v=2" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=3">
+  <img alt="Cheamin Yoon, AI Engineer" src="assets/banner-light.svg?v=3" width="100%">
 </picture>
 
 **AI Engineer · Saskatoon, SK, Canada (IEC Open Work Permit)**  
