@@ -16,7 +16,7 @@
 
 ## Flagship AI Engineering
 
-**[coastal-hazard-agent](https://github.com/chaeminyoon/coastal-hazard-agent)** · FastAPI, React/TypeScript, LangGraph, DuckDB, GeoPackage, MCP로 구축한 대화형 공간분석 워크스페이스입니다. 지도에서 선택한 영역이 서버에서 강제되는 `selected_grid` SQL 테이블로 등록되어 범위 밖 조회를 차단하고, 생성된 보고서의 문장마다 실행 SQL과 GPKG 필드까지 **104개** 문장-근거 연결을 제공합니다.
+**[coastal-hazard-agent](https://github.com/chaeminyoon/coastal-hazard-agent)** · **[Live Demo (EN)](https://coastal-hazard-demo.onrender.com/)** *(무료 티어 절전 후 첫 접속 시 약 30~60초 기동)* · FastAPI, React/TypeScript, LangGraph, DuckDB, GeoPackage, MCP로 구축한 대화형 공간분석 워크스페이스입니다. 지도에서 선택한 영역이 서버에서 강제되는 `selected_grid` SQL 테이블로 등록되어 범위 밖 조회를 차단하고, 생성된 보고서의 문장마다 실행 SQL과 GPKG 필드까지 **104개** 문장-근거 연결을 제공합니다.
 
 **[Parse-Everything](https://github.com/chaeminyoon/Parse-Everything)** · 환경영향평가 보고서의 다페이지 표, 병합 셀, 손상된 제목을 복구하는 LangGraph 자기치유 문서 파싱 에이전트입니다. 교차 파서 융합(opendataloader-pdf, layout-first PyMuPDF, 선택적 docling), PDF 북마크(TOC) 복원, 비용 단계별 LLM/비전 수리, 점수 하락 시 자동 롤백을 결합해 손상 문서 품질 점수를 **0.41에서 0.93**으로 개선했으며, 외부 6종 PDF Ground-Truth 벤치마크에서 최저 **CER `0.0016`** / **WER `0.0061`**과 사람 라벨 파일럿 상관(**Spearman `ρ = +0.73`**)을 검증했습니다.
 

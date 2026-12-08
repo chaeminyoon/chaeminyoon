@@ -16,7 +16,7 @@ AI Engineer with 3+ years of production experience at Geo System Research buildi
 
 ## Flagship AI Engineering
 
-**[coastal-hazard-agent](https://github.com/chaeminyoon/coastal-hazard-agent)** · Full-stack geospatial analytics workspace built with FastAPI, React/TypeScript, LangGraph, DuckDB, GeoPackage, and MCP. Map polygon selections register a server-enforced `selected_grid` SQL relation so LLMs cannot query out-of-scope data, and generated reports maintain **104** sentence-to-evidence links tracing every claim back to executed SQL and GPKG columns.
+**[coastal-hazard-agent](https://github.com/chaeminyoon/coastal-hazard-agent)** · **[Live Demo (EN)](https://coastal-hazard-demo.onrender.com/)** *(cold-starts ~30–60s on free tier)* · Full-stack geospatial analytics workspace built with FastAPI, React/TypeScript, LangGraph, DuckDB, GeoPackage, and MCP. Map polygon selections register a server-enforced `selected_grid` SQL relation so LLMs cannot query out-of-scope data, and generated reports maintain **104** sentence-to-evidence links tracing every claim back to executed SQL and GPKG columns.
 
 **[Parse-Everything](https://github.com/chaeminyoon/Parse-Everything)** · LangGraph self-healing document parser built for multi-page tables, merged cells, and broken headings in environmental impact reports. Combines cross-parser fusion (opendataloader-pdf, layout-first PyMuPDF, optional docling), PDF bookmark (TOC) restoration, cost-tiered LLM/vision repair, and automatic rollback on score regression, raising damaged-document quality from **0.41 to 0.93**, achieving lowest **CER `0.0016`** / **WER `0.0061`** on an external 6-PDF Ground-Truth benchmark, and correlating with human ratings (**Spearman `ρ = +0.73`**).
 
