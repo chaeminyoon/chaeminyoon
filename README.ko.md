@@ -18,7 +18,7 @@
 
 **[coastal-hazard-agent](https://github.com/chaeminyoon/coastal-hazard-agent)** · **[Live Demo (EN)](https://coastal-hazard-demo.onrender.com/)** *(무료 티어 절전 후 첫 접속 시 약 30~60초 기동)* · FastAPI, React/TypeScript, LangGraph, DuckDB, GeoPackage, MCP로 구축한 대화형 공간분석 워크스페이스입니다. 지도에서 선택한 영역이 서버에서 강제되는 `selected_grid` SQL 테이블로 등록되어 범위 밖 조회를 차단하고, 생성된 보고서의 문장마다 실행 SQL과 GPKG 필드까지 **104개** 문장-근거 연결을 제공합니다.
 
-**[Parse-Everything](https://github.com/chaeminyoon/Parse-Everything)** · 환경영향평가 보고서의 다페이지 표, 병합 셀, 손상된 제목을 복구하는 LangGraph 자기치유 문서 파싱 에이전트입니다. 교차 파서 융합(opendataloader-pdf, layout-first PyMuPDF, 선택적 docling), PDF 북마크(TOC) 복원, 비용 단계별 LLM/비전 수리, 점수 하락 시 자동 롤백을 결합해 손상 문서 품질 점수를 **0.41에서 0.93**으로 개선했으며, 외부 6종 PDF Ground-Truth 벤치마크에서 최저 **CER `0.0016`** / **WER `0.0061`**과 사람 라벨 파일럿 상관(**Spearman `ρ = +0.73`**)을 검증했습니다.
+**[Parse-Everything](https://github.com/chaeminyoon/Parse-Everything)** · PDF, 스캔 문서, 오피스 파일을 Markdown과 좌표 근거가 포함된 JSON(`DocumentIR`)으로 변환하고 결정적 검증 게이트(`auto_accept` / `human_review`, 함정 케이스 `8 / 8` 오승인 `0.0%`)를 적용하는 로컬 우선 문서 파서입니다. PyMuPDF 2D `TableIR`, 로컬 Table Transformer, PP-OCRv5/Apple Vision 복구를 결합해 병합 헤더·다페이지 표·기울어진 스캔을 복원하며, 미국 노동통계국(BLS) 공식 HTML 기준 **4,293 / 4,293** 헤더 경로 완전 일치(초기 `0 / 4,293`, 변조 `60 / 60` 탐지), 6종 PDF Ground-Truth 벤치마크 **CER `0.0000` / WER `0.0000` / TEDS `1.0000`**(중앙값 `16.6 ms`), 200 DPI 스캔 PDF 4종 평균 **TEDS `0.9964`**(`GriTS_Top 1.0000`, `pymupdf4llm` `0.3723` 대비)와 사람 평가 파일럿 상관(**Spearman `ρ = +0.73`**)을 검증했습니다.
 
 **[Data-Analyze-MCP](https://github.com/chaeminyoon/Data-Analyze-MCP)** · LLM 클라이언트에 데이터 프로파일링, 전처리, 통계 검정, ML 진단, 시각화 도구 **60개**를 제공하는 FastMCP 서버입니다. 결정적 규칙이 컬럼 역할에 따라 차트를 추천하고, 외부 의존성 없는 팔레트 검증기가 색각이상 시뮬레이션과 WCAG 명도 대비를 4-way Python/pandas CI 매트릭스의 pytest 게이트로 강제합니다.
 
