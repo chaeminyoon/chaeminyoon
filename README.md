@@ -7,10 +7,10 @@
   <img alt="Cheamin Yoon, AI Engineer" src="assets/banner-light.svg?v=3" width="100%">
 </picture>
 
-**AI Engineer · Saskatoon, SK, Canada (Onsite / Hybrid / Remote)**  
+**Data Scientist · Saskatoon, SK, Canada (Onsite / Hybrid / Remote)**  
 [LinkedIn](https://www.linkedin.com/in/cheamin-yoon-0a35782b7/) · [dbscoals789@gmail.com](mailto:dbscoals789@gmail.com)
 
-AI Engineer with 3+ years of production experience at Geo System Research building LLM agents, RAG pipelines, document AI, and spatiotemporal MLOps systems for Korean public-sector agencies. Focused on grounded data architectures, deterministic quality gates, and reproducible evaluation benchmarks. The repositories below cover production re-implementations, independent tools, and M.E. thesis research.
+Data Scientist with 3+ years of production experience at Geo System Research building LLM agents, RAG pipelines, document AI, and spatiotemporal MLOps systems for Korean public-sector agencies. Focused on grounded data architectures, deterministic quality gates, and reproducible evaluation benchmarks. The repositories below cover production re-implementations, independent tools, and M.E. thesis research.
 
 <br>
 
